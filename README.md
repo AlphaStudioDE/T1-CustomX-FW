@@ -44,6 +44,8 @@ The browser screenshots use the built-in offline preview with sample data. Click
 
 Linux builds target glibc 2.35 or later and were tested on Ubuntu 22.04. Your account needs access to the USB serial port. The macOS previews are ad-hoc signed and have not been notarized by Apple.
 
+The screenshots below show the English Windows wizard with an example USB port and backup folder. The write and verification screens are illustrated offline. Click any image to see the labels at full size.
+
 ### 2. Put the T1 Pro into installation mode
 
 1. Close any application using the T1 serial port. Disconnect **all cables** from the engraver, including power and USB.
@@ -51,24 +53,46 @@ Linux builds target glibc 2.35 or later and were tested on Ubuntu 22.04. Your ac
 3. Connect the power cable first, then connect a USB **data** cable to the computer. Leave the jumper in place through installation and verification.
 4. Tick the confirmation box and choose **Next**.
 
+[![Prepare device with the confirmation box checked and Next enabled](docs/images/step-prepare.png)](docs/images/step-prepare.png)
+
 ### 3. Choose where to keep your backup
 
 On the second wizard page, keep **both** the full 8 MiB backup and the full post-install verification selected. Choose a folder you can find again, then select **Next**. The backup belongs to this particular T1. Keep it if you ever need to resume an interrupted installation.
+
+[![Backup and verification with both options checked, Choose backup folder and Next](docs/images/step-backup.png)](docs/images/step-backup.png)
 
 ### 4. Select the T1 and prepare the installation
 
 Choose the engraver’s USB serial port, often listed as **USB-SERIAL CH340**, then select **Next**. If it is missing, check the data cable and serial-port permissions and refresh the list.
 
+Select the port assigned to your engraver. The example uses **COM8**.
+
+[![USB-SERIAL CH340 selected on example port COM8](docs/images/step-port.png)](docs/images/step-port.png)
+
 The operation page initially selects **Check connection**. To install, select **Install launcher, OEM and CustomX**, then **Prepare installation**. Despite the operation label, the wizard preserves your existing OEM application in place. It checks the stock layout and free space, saves the selected backup, and lists the components it plans to write.
+
+[![Choose action with Install launcher, OEM and CustomX selected and Prepare installation enabled](docs/images/step-install.png)](docs/images/step-install.png)
 
 ### 5. Confirm the write and wait for verification
 
 Check the port and component list, then select **Install now**. Keep the jumper, power and USB connected until the wizard reports successful verification. The wizard reads back each written part and, with the default settings, compares the full 8 MiB.
 
-If the write is interrupted, repeat the preparation steps for the same T1. On the operation page choose **Resume interrupted installation** and select that unit’s original pre-install backup.
+[![Review the port and four components before pressing Install now](docs/images/step-review.png)](docs/images/step-review.png)
+
+When **Writing and verifying…** appears, wait for the completion message before disconnecting anything.
+
+[![Write and verification in progress with Close disabled](docs/images/step-writing.png)](docs/images/step-writing.png)
 
 ### 6. Boot the launcher and choose firmware
+
+[![Installation verified message, launcher Wi-Fi instructions, panel address and Close button](docs/images/step-finished.png)](docs/images/step-finished.png)
 
 After verification, disconnect **both power and USB**. Remove the jumper while the board is unpowered, then reconnect power. On your computer or phone, join the open network named **CustomX-Launcher-XXXXXX** (the suffix varies by unit) and open **http://192.168.4.1** during the startup countdown.
 
 Opening the launcher pauses the countdown. Select **CustomX** to try the new firmware or **Hanboost** to boot your factory firmware. On later power-ups the launcher starts your last choice after the configured delay.
+
+### If installation was interrupted
+
+If the write is interrupted, repeat the preparation steps for the same T1. On the operation page choose **Resume interrupted installation** and select that unit’s original pre-install backup. Use **Choose pre-installation backup…** to select the file, then choose **Prepare installation** and review the proposed writes.
+
+[![Resume interrupted installation selected and Choose pre-installation backup button visible](docs/images/step-resume.png)](docs/images/step-resume.png)
