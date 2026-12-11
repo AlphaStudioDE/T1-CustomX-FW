@@ -18,6 +18,33 @@ These are offline captures of the panel’s own 320 × 240 interface. The networ
 | ![Star toolpath on the 55 × 55 mm bed with engraved dimensions, peak power and maximum feed](images/preview.png) | ![Running job at 37 percent with Pause and Stop controls](images/progress.png) |
 | The grid shows where the design sits on the bed. The example star occupies **30.4 × 28.9 mm**. Check its position, dimensions, peak power and feed before tapping the triangular Start button. | With CustomX, **37%** means 37% of the motion blocks have completed. The two bars pause the job; the square opens the stop confirmation. |
 
+### Prepare and Job tools
+
+There are two gear icons on the CustomX Home screen. The **gear inside the file card**, beside the file controls, opens **Prepare**. The **gear at the top right**, beside the piece count, opens **Job tools**.
+
+| Prepare | Job tools · first page |
+| --- | --- |
+| ![Prepare with Homing, Framing, placement and material test buttons](images/prepare-menu.png) | ![Job tools with Recent files, Favorite files, Batch counter and Place next file](images/job-tools.png) |
+| **CustomX only.** With the T1 idle, tap **Homing** or **Framing**, then tap the checkmark to confirm. Framing homes first and traces all four edges with the beam. The bottom arrow opens placement; the pencil opens the material test. | **CustomX and OEM.** Tap **Recent files**, **Favorite files** or **Batch counter**. File shortcuts are available while browsing. **Place next file** is an additional CustomX option. |
+
+![Second page of Job tools with Material test](images/job-tools-next.png)
+
+**CustomX only.** Tap the bottom-right arrow to reach page **2 / 2**, then **Material test** to prepare a test line or three patches for preview. Starting the test is a separate action. OEM 1.0.6 has no material-test entry on this panel.
+
+### Copy a file from the screen card to the T1 card
+
+Insert both cards and leave CustomX idle. The example uses a file named `star.nc` on the **screen’s** card. These offline views illustrate the copy workflow with sample data.
+
+| 1 · Choose the source | 2 · Pick the file |
+| --- | --- |
+| ![Files menu with Copy from screen card below Browse T1 card](images/files-menu.png) | ![Screen TF card showing a designs folder and star.nc](images/screen-card.png) |
+| **CustomX only.** On Home, refresh the T1 file list and tap its **list icon** when available. Choose **Copy from screen card**. OEM offers T1 card browsing but has no copy entry. | **CustomX only.** Under **Screen TF card**, tap a folder to enter it, or tap **star.nc** to select the file. |
+
+| 3 · Confirm the destination | 4 · Check the result |
+| --- | --- |
+| ![star.nc selected with Copy to T1 card and Cancel actions](images/copy-confirm.png) | ![Copy to T1 result showing Saved on T1 card](images/copy-done.png) |
+| **CustomX only.** Check the filename at the top, then tap **Copy to T1 card**. **Cancel** returns without copying. | **CustomX only.** Wait for **Saved on T1 card**, then tap **×**. Open **Files → Browse T1 card**, refresh the root listing and select the copied file to preview it. Copying leaves the job unstarted. |
+
 ## Check the display board
 
 | Part | Supported by this image |
