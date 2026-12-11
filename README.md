@@ -1,6 +1,10 @@
 # T1 CustomX FW
 
+[![Release](https://img.shields.io/badge/release-preview--3-b62933)](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-3) ![Hardware](https://img.shields.io/badge/hardware-T1_Pro_H35-d87523) ![Stock firmware](https://img.shields.io/badge/stock_OEM-1.0.6-586574) ![Status](https://img.shields.io/badge/status-hardware_preview-407bac)
+
 **CustomX is optional firmware for the Hanboost T1 Pro H35.** It runs alongside the factory firmware, so you can choose either one when you turn on the engraver. The current hardware preview targets the 8 MiB H35 with stock OEM 1.0.6.
+
+[First installation](#first-installation) · [Screenshots](#screenshots) · [Release notes and checksums](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-3)
 
 ## What CustomX adds
 
@@ -11,4 +15,60 @@
 - **Folder browsing on the optional touchscreen.** With OEM 1.0.6 the panel offers files from the card’s root. With CustomX you can open subfolders, select a job there, or copy a file from the screen’s own card to the T1.
 - **Wi-Fi profiles with priorities.** Keep the device hotspot available while connected to home Wi-Fi. Reorder saved networks, connect to one manually, or update its password in the web panel.
 
-[Download the preview for Windows, Linux or macOS](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-3)
+## Screenshots
+
+<p align="center"><a href="docs/images/launcher.png"><img src="docs/images/launcher.png" width="800" alt="CustomX Launcher showing the two firmware choices alongside the Wi-Fi manager"></a></p>
+
+The launcher gives you a choice at power-on. Select **CustomX** or **Hanboost** on the left. On the right, choose a home network or change the order of your saved networks.
+
+| Control the engraver | Prepare the hardware |
+| --- | --- |
+| [![CustomX web panel with files, job preview and Wi-Fi controls](docs/images/controller.png)](docs/images/controller.png) | [![USB wizard with an overview of the H35 board and a close-up of its BOOT pads](docs/images/installer.png)](docs/images/installer.png) |
+| The controller panel opens files from the T1 card and previews their placement on the bed. | The first page of the USB wizard shows the two jumper pads. Click either photo in the wizard to enlarge it. |
+
+The browser screenshots use the built-in offline preview with sample data. Click any screenshot for the full-size view.
+
+## First installation
+
+> [!IMPORTANT]
+> This hardware preview is for a **stock Hanboost T1 Pro H35 with 8 MiB flash and the supported OEM 1.0.6 image**. The first-install migration was tested offline. End-to-end verification on a physical stock unit with this exact public package is still pending.
+
+### 1. Download the wizard for your computer
+
+| Computer | Download | Open it |
+| --- | --- | --- |
+| Windows x64 | [Windows installer](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install.exe) | Open the EXE. |
+| Linux x86_64 | [AppImage](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install-linux-x86_64.AppImage) or [DEB](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install-linux-amd64.deb) | Make the AppImage executable and open it, or install the DEB and launch **CustomX H35 Installer** from the applications menu. |
+| Mac with Apple silicon | [ARM64 disk image](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install-macOS-arm64.dmg) | Open the DMG, drag the app into Applications and open it there. |
+| Mac with Intel | [Intel disk image](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install-macOS-x86_64.dmg) | Follow the same DMG steps. **About This Mac** shows which chip you have. |
+
+Linux builds target glibc 2.35 or later and were tested on Ubuntu 22.04. Your account needs access to the USB serial port. The macOS previews are ad-hoc signed and have not been notarized by Apple.
+
+### 2. Put the T1 Pro into installation mode
+
+1. Close any application using the T1 serial port. Disconnect **all cables** from the engraver, including power and USB.
+2. Open the first wizard page. Match your board to its photos and fit a stable jumper across **only the marked GPIO0 and GND pads** while the board is disconnected. If the board differs from the photo, stop here.
+3. Connect the power cable first, then connect a USB **data** cable to the computer. Leave the jumper in place through installation and verification.
+4. Tick the confirmation box and choose **Next**.
+
+### 3. Choose where to keep your backup
+
+On the second wizard page, keep **both** the full 8 MiB backup and the full post-install verification selected. Choose a folder you can find again, then select **Next**. The backup belongs to this particular T1. Keep it if you ever need to resume an interrupted installation.
+
+### 4. Select the T1 and prepare the installation
+
+Choose the engraver’s USB serial port, often listed as **USB-SERIAL CH340**, then select **Next**. If it is missing, check the data cable and serial-port permissions and refresh the list.
+
+The operation page initially selects **Check connection**. To install, select **Install launcher, OEM and CustomX**, then **Prepare installation**. Despite the operation label, the wizard preserves your existing OEM application in place. It checks the stock layout and free space, saves the selected backup, and lists the components it plans to write.
+
+### 5. Confirm the write and wait for verification
+
+Check the port and component list, then select **Install now**. Keep the jumper, power and USB connected until the wizard reports successful verification. The wizard reads back each written part and, with the default settings, compares the full 8 MiB.
+
+If the write is interrupted, repeat the preparation steps for the same T1. On the operation page choose **Resume interrupted installation** and select that unit’s original pre-install backup.
+
+### 6. Boot the launcher and choose firmware
+
+After verification, disconnect **both power and USB**. Remove the jumper while the board is unpowered, then reconnect power. On your computer or phone, join the open network named **CustomX-Launcher-XXXXXX** (the suffix varies by unit) and open **http://192.168.4.1** during the startup countdown.
+
+Opening the launcher pauses the countdown. Select **CustomX** to try the new firmware or **Hanboost** to boot your factory firmware. On later power-ups the launcher starts your last choice after the configured delay.
