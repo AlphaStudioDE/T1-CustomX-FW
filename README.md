@@ -2,7 +2,7 @@
 
 **CustomX is experimental firmware for the Hanboost T1 Pro H35.** It runs engraving jobs from the T1’s own TF (microSD) card. A local web panel handles files and settings, and an optional touchscreen lets you work at the machine.
 
-[Download preview components](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-1)
+[Download the Windows USB installer](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-2) · [Download preview components](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-1)
 
 ## What can I install today?
 
@@ -37,6 +37,12 @@ Type `LS1 HELLO` to identify the controller and `LS1 STATUS` to see its job stat
 At power-on, choose CustomX or Hanboost. If you leave the launcher alone, it starts the last selected firmware after the configured delay. Connect to the device’s launcher hotspot and open **http://192.168.4.1**, or use the T1’s assigned IP address on your home Wi-Fi. Opening the panel pauses the countdown. The Wi-Fi manager supports scanning, saved networks, priority changes and password updates. Manage the launcher from a trusted network: devices with access to the panel can operate its controls.
 
 The launcher download is an **application-only service image** for the existing H35 CustomX layout. The web updater’s CustomX and Hanboost destinations are for the controller applications. Do not select either one for a launcher image.
+
+### Windows USB installer
+
+Download **CustomX-H35-Public-Setup.exe** from [Hardware preview 2](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-2). Launch the wizard, follow the illustrated BOOT preparation steps and select the engraver’s USB port. The connection check verifies the ESP32, flash type, installed partition layout and OEM 1.0.6 application before enabling a launcher update. Choose backup and verification options, then confirm the write. You can run the packaged self-check offline with `CustomX-H35-Public-Setup.exe --check`.
+
+The public download updates the launcher on an already provisioned H35. A stock partition layout is rejected. For the development unit, dropping its separately supplied, matching 8 MiB kit onto the EXE opens the full-install wizard. That mode verifies the image digest and the connected unit before writing.
 
 ## Optional touchscreen
 
