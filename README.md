@@ -15,6 +15,12 @@
 - **Folder browsing on the optional touchscreen.** With OEM 1.0.6 the panel offers files from the card’s root. With CustomX you can open subfolders, select a job there, or copy a file from the screen’s own card to the T1.
 - **Wi-Fi profiles with priorities.** Keep the device hotspot available while connected to home Wi-Fi. Reorder saved networks, connect to one manually, or update its password in the web panel.
 
+## Support CustomX
+
+I develop CustomX in my spare time. If it helps you get more out of your T1, a contribution helps me buy materials for test engravings and keep working on new features. Thanks to everyone who tests a release, reports a bug or buys me a coffee!
+
+[![Support CustomX on PayPal](https://img.shields.io/badge/PayPal-003087?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/damianbor) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/damianborkh)
+
 ## Screenshots
 
 <p align="center"><a href="docs/images/launcher.png"><img src="docs/images/launcher.png" width="800" alt="CustomX Launcher showing the two firmware choices alongside the Wi-Fi manager"></a></p>
