@@ -4,7 +4,7 @@
 
 **CustomX is optional firmware for the Hanboost T1 Pro H35.** It runs alongside the factory firmware, so you can choose either one when you turn on the engraver. The current hardware preview targets the 8 MiB H35 with stock OEM 1.0.6.
 
-[First installation](#first-installation) · [ESP32 touchscreen firmware and guide](esp32-screen/) · [Develop an app for CustomX](developers/) · [Screenshots](#screenshots) · [Release notes and checksums](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-3)
+[First installation](#first-installation) · [Using the launcher and CustomX](#using-the-launcher-and-customx) · [ESP32 touchscreen firmware and guide](esp32-screen/) · [Develop an app for CustomX](developers/) · [Screenshots](#screenshots) · [Release notes and checksums](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-3)
 
 ## What CustomX adds
 
@@ -96,3 +96,40 @@ Opening the launcher pauses the countdown. Select **CustomX** to try the new fir
 If the write is interrupted, repeat the preparation steps for the same T1. On the operation page choose **Resume interrupted installation** and select that unit’s original pre-install backup. Use **Choose pre-installation backup…** to select the file, then choose **Prepare installation** and review the proposed writes.
 
 [![Resume interrupted installation selected and Choose pre-installation backup button visible](docs/images/step-resume.png)](docs/images/step-resume.png)
+
+## Using the launcher and CustomX
+
+### Open the launcher during the first 30 seconds
+
+1. Turn on the T1 normally, with the installation jumper removed. On your phone or computer, join the open Wi-Fi network **CustomX-Launcher-XXXXXX**. If your phone reports that it has no internet, choose to stay connected.
+2. **Open [http://192.168.4.1/](http://192.168.4.1/) before the countdown ends.** Opening the launcher page pauses the countdown. Joining Wi-Fi alone leaves it running. The default window is **30 seconds**.
+3. Under **Choose firmware**, select **CustomX** for the CustomX controls or **Hanboost** for the factory firmware. The T1 restarts into your selection and the launcher hotspot disappears. On future starts, letting the timer expire boots your last selection.
+
+**Missed the window?** When the engraver is idle, power it off and on, then repeat steps 1 and 2. This also gets you back to the launcher after using Hanboost.
+
+While the launcher is open, you can also:
+
+- Change **Startup delay** to 10, 20 or 30 seconds for future starts.
+- Update a firmware slot. Under **Update firmware**, choose **CustomX** or **Hanboost** as the **Destination**, select the compatible application `.bin` for that slot and click **Review image**. Check the slot and filename before confirming replacement. Keep power connected until the launcher reports the result.
+- Configure a home network using the [Wi-Fi Manager instructions below](#connect-through-home-wi-fi).
+
+### Open the CustomX control panel
+
+After choosing **CustomX**, open Wi-Fi settings again. Join **CustomX-T1-XXXXXX** with password **`12345678`**, then reopen [http://192.168.4.1/](http://192.168.4.1/). Look for **Device control**. Both hotspots use the same address. The Wi-Fi network you join determines which panel opens.
+
+| To do this | In the CustomX panel |
+| --- | --- |
+| Copy a file from your computer or phone | Insert a TF card in the T1. Under **T1 card**, choose a `.gcode`, `.gc` or `.nc` file and click **Send file**. Wait for **Saved on T1**. Starting the job is a separate step. |
+| Find and preview a design | Click **Refresh** to list the card. Select a folder and click **Open / preview** to enter it, or **↑ Parent** to go back. Select a file and click **Open / preview** to see its toolpath on the **55 × 55 mm** bed. To reposition it, choose an anchor and X/Y under **Placement** before opening the file. **File coordinates** preserves its original position. |
+| Position the machine | With the work area clear, choose **Prepare → Home axes** to physically home the T1. **Frame table** traces the bed perimeter with a low-power beam. For a prepared design, **Job → Frame project** traces its bounds. **Stop positioning** ends a positioning operation. |
+| Start and monitor a job | Check the preview and placement, then choose **Start** and confirm. Follow progress under **Job**. Use **Pause**, then **Resume** once paused, or **Stop** and confirm to end the job. |
+| Adjust a job or prepare a test | Under **Speed and power**, set the relative percentages and click **Apply**. For a material sample, open **Material test**, choose **8 mm line** or **Three patches**, set power and speed, then click **Prepare test**. Review it before choosing **Start**. |
+| Remove a file | While idle, select the file under **T1 card**, click **Delete file** and confirm. **Clear job** releases the prepared job and keeps the file on the card. |
+
+### Connect through home Wi-Fi
+
+1. Open **Wi-Fi Manager** in the panel you are using. Click **Scan networks**, choose your 2.4 GHz network, enter its password and click **Save and connect**.
+2. Once connected, note the **home-network address shown in that panel**. Connect your phone or computer to the same home network and open that address in the browser. The device hotspot remains available at [http://192.168.4.1/](http://192.168.4.1/) when connected directly.
+3. Move a saved network to the top with the arrows to give it the highest connection priority. The icons beside each network let you **connect now**, **forget the network** or **edit its password**.
+
+The launcher's startup countdown also applies when opening it over home Wi-Fi. Once CustomX boots, use the address reported by CustomX for its own control panel.
