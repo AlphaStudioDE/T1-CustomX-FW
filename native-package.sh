@@ -41,7 +41,7 @@ Package: customx-h35-installer
 Version: 0.3.1
 Architecture: amd64
 Maintainer: AlphaStudioDE
-Depends: libc6 (>= 2.35), libxcb-cursor0, libxkbcommon-x11-0, libegl1, libgl1, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0
+Depends: libc6 (>= 2.35), libxcb-shape0, libxcb-cursor0, libxkbcommon-x11-0, libegl1, libgl1, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0
 Description: CustomX first-install wizard for Hanboost T1 Pro H35
 EOF
 cat > deb/usr/share/applications/customx-h35.desktop <<EOF
@@ -54,7 +54,7 @@ Categories=Utility;
 Terminal=false
 EOF
 cp kit/icon.png deb/usr/share/pixmaps/customx-h35.png
-dpkg-deb --root-owner-group --build deb "release/$name-linux-amd64.deb"
+dpkg-deb -Zgzip --root-owner-group --build deb "release/$name-linux-amd64.deb"
 dpkg-deb -x "release/$name-linux-amd64.deb" checked
 xvfb-run -a "checked/opt/customx-h35/$name" --check
 mkdir -p AppDir/usr/lib
