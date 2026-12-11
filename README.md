@@ -9,6 +9,7 @@
 | Component | Intended hardware | Availability |
 | --- | --- | --- |
 | CustomX controller firmware | Hanboost T1 Pro H35, 8 MiB | In hardware testing. The current controller build is paired to the development unit. A general first-install package is pending. |
+| CustomX protocol simulator | Windows x64 | Offline command-line build for exploring the controller protocol without a machine. |
 | CustomX Launcher | T1 Pro H35 already using the CustomX dual-slot layout | Compiled launcher application for an existing installation. |
 | Touchscreen panel | ESP32-2432S028 with classic ESP32, 4 MiB flash and ST7789 display | Standalone display firmware. Works over Wi-Fi with supported features of OEM 1.0.6 or CustomX. |
 
@@ -19,6 +20,17 @@
 Choose a G-code file on the T1 card, check the toolpath preview against the 55 × 55 mm work area, then start the job. The controller reads the file locally. The panel can show progress and request a pause or resume. CustomX also provides standard M4 and experimental SmoothStep and BeamSmooth power profiles.
 
 The web panel accepts engraving files from a computer. Files are sent in 4 KiB blocks. If a Wi-Fi acknowledgement is lost, the client can query the saved offset and continue. The final filename becomes available after the transfer completes. Uploading and starting are separate actions.
+
+## Try CustomX on Windows without a T1
+
+Download **CustomX-Protocol-Simulator-Windows-x64.exe**, then open PowerShell in its folder. Create an empty directory for the simulated job and start the console:
+
+```powershell
+mkdir customx-demo
+.\CustomX-Protocol-Simulator-Windows-x64.exe customx-demo --simulate
+```
+
+Type `LS1 HELLO` to identify the controller and `LS1 STATUS` to see its job state. Press Ctrl+C to exit. This is a command-line protocol simulator with local files and virtual execution. It does not open a serial port.
 
 ## Launcher
 
