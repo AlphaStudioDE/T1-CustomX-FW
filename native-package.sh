@@ -2,6 +2,7 @@
 set -euo pipefail
 name=CustomX-H35-First-Install
 mkdir -p release
+chmod -R a+rX kit
 cat > entry.py <<'PY'
 import sys
 from pathlib import Path
