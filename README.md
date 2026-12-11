@@ -2,7 +2,7 @@
 
 **CustomX is experimental firmware for the Hanboost T1 Pro H35.** It runs engraving jobs from the T1’s own TF (microSD) card. A local web panel handles files and settings, and an optional touchscreen lets you work at the machine.
 
-[Download the first-install wizard for Windows x64](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-3) · [Download preview components](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-1)
+[Download the first-install wizard for Windows, Linux and macOS](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-3) · [Download preview components](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-1)
 
 ## What can I install today?
 
@@ -13,7 +13,7 @@
 | CustomX Launcher | T1 Pro H35 already using the CustomX dual-slot layout | Compiled launcher application for an existing installation. |
 | Touchscreen panel | ESP32-2432S028 with classic ESP32, 4 MiB flash and ST7789 display | Standalone display firmware. Works over Wi-Fi with supported features of OEM 1.0.6 or CustomX. |
 
-**For a stock T1 Pro H35**, use the Windows first-install wizard. Confirm the Pro H35 model on your unit. The wizard checks the ESP32, flash capacity (8 MiB), OEM application, partition layout and available flash space. The standard T1 and unverified OEM versions are outside this preview.
+**For a stock T1 Pro H35**, use the first-install wizard for your computer. Confirm the Pro H35 model on your unit. The wizard checks the ESP32, flash capacity (8 MiB), OEM application, partition layout and available flash space. The standard T1 and unverified OEM versions are outside this preview.
 
 
 ## CustomX controller
@@ -39,9 +39,18 @@ At power-on, choose CustomX or Hanboost. If you leave the launcher alone, it sta
 
 The launcher download is an **application-only service image** for the existing H35 CustomX layout. The web updater’s CustomX and Hanboost destinations are for the controller applications. Do not select either one for a launcher image.
 
-### Windows USB installer
+### USB installer
 
-Download **[CustomX-H35-First-Install.exe](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install.exe)**. The package includes CustomX, the launcher, the dispatcher bootloader and the new partition table. Your own OEM firmware stays at its original flash address, along with your settings and factory assets. No donor image, MAC registration or separate download is needed.
+| Computer | Download | How to open |
+| --- | --- | --- |
+| Windows x64 | [EXE](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install.exe) | Open the wizard. |
+| Linux x86_64 | [AppImage](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install-linux-x86_64.AppImage) or [Debian package](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install-linux-amd64.deb) | Make the AppImage executable and open it, or install the DEB and open CustomX H35 Installer from the applications menu. |
+| Mac with Apple silicon | [DMG for ARM64](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install-macOS-arm64.dmg) | Open the disk image and drag the app into Applications. |
+| Mac with Intel | [DMG for Intel](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install-macOS-x86_64.dmg) | Open the disk image and drag the app into Applications. |
+
+The Linux packages target x86_64 systems with glibc 2.35 or later. USB access requires permission to open the serial port, typically through the dialout group on Ubuntu. The macOS preview uses an ad-hoc signature and has not been notarized by Apple. Gatekeeper may require approval in Privacy & Security.
+
+The package includes CustomX, the launcher, the dispatcher bootloader and the new partition table. Your own OEM firmware stays at its original flash address, along with your settings and factory assets. No donor image, MAC registration or separate download is needed.
 
 1. Open the installer, confirm the model and follow the illustrated BOOT preparation steps. Disconnect power and USB before fitting the jumper.
 2. Select your USB port. Keep the default backup and full verification enabled for a first installation. Store the backup on your computer.
