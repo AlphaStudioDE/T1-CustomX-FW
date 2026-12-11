@@ -2,18 +2,19 @@
 
 **CustomX is experimental firmware for the Hanboost T1 Pro H35.** It runs engraving jobs from the T1’s own TF (microSD) card. A local web panel handles files and settings, and an optional touchscreen lets you work at the machine.
 
-[Download the Windows USB installer](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-2) · [Download preview components](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-1)
+[Download the first-install wizard for Windows x64](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-3) · [Download preview components](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-1)
 
 ## What can I install today?
 
 | Component | Intended hardware | Availability |
 | --- | --- | --- |
-| CustomX controller firmware | Hanboost T1 Pro H35, 8 MiB | In hardware testing. The current controller build is paired to the development unit. A general first-install package is pending. |
+| CustomX controller firmware | Hanboost T1 Pro H35, 8 MiB | Included in the first-install wizard for stock H35 units with the recognized OEM 1.0.6 image. |
 | CustomX protocol simulator | Windows x64 | Offline command-line build for exploring the controller protocol without a machine. |
 | CustomX Launcher | T1 Pro H35 already using the CustomX dual-slot layout | Compiled launcher application for an existing installation. |
 | Touchscreen panel | ESP32-2432S028 with classic ESP32, 4 MiB flash and ST7789 display | Standalone display firmware. Works over Wi-Fi with supported features of OEM 1.0.6 or CustomX. |
 
-**For a stock T1 Pro, start with the touchscreen.** It can be used with the factory firmware. Installing the launcher alone on a stock controller will not create the required partitions. The standard T1 and other board revisions have not been qualified for this release.
+**For a stock T1 Pro H35**, use the Windows first-install wizard. Confirm the Pro H35 model on your unit. The wizard checks the ESP32, flash capacity (8 MiB), OEM application, partition layout and available flash space. The standard T1 and unverified OEM versions are outside this preview.
+
 
 ## CustomX controller
 
@@ -40,9 +41,15 @@ The launcher download is an **application-only service image** for the existing 
 
 ### Windows USB installer
 
-Download **CustomX-H35-Public-Setup.exe** from [Hardware preview 2](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-2). Launch the wizard, follow the illustrated BOOT preparation steps and select the engraver’s USB port. The connection check verifies the ESP32, flash type, installed partition layout and OEM 1.0.6 application before enabling a launcher update. Choose backup and verification options, then confirm the write. You can run the packaged self-check offline with `CustomX-H35-Public-Setup.exe --check`.
+Download **[CustomX-H35-First-Install.exe](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-3/CustomX-H35-First-Install.exe)**. The package includes CustomX, the launcher, the dispatcher bootloader and the new partition table. Your own OEM firmware stays at its original flash address, along with your settings and factory assets. No donor image, MAC registration or separate download is needed.
 
-The public download updates the launcher on an already provisioned H35. A stock partition layout is rejected. For the development unit, dropping its separately supplied, matching 8 MiB kit onto the EXE opens the full-install wizard. That mode verifies the image digest and the connected unit before writing.
+1. Open the installer, confirm the model and follow the illustrated BOOT preparation steps. Disconnect power and USB before fitting the jumper.
+2. Select your USB port. Keep the default backup and full verification enabled for a first installation. Store the backup on your computer.
+3. Review the proposed writes and confirm. The installer writes and verifies both applications before switching the partition table and bootloader.
+4. After verification, unplug power and USB, remove the jumper, then reconnect power. The launcher offers Hanboost and CustomX.
+
+If installation is interrupted, keep the backup and use the wizard’s **resume** option with that same unit. The installer refuses an unrecognized stock image or occupied space needed for the new layout. You can run `CustomX-H35-First-Install.exe --check` offline to check the packaged files.
+
 
 ## Optional touchscreen
 
@@ -52,7 +59,7 @@ The display download is a **merged image for the display board only**, programme
 
 ## Testing and feedback
 
-This is a hardware preview. The launcher update has been written and read back on the development H35. Its home-network access logic and file-transfer retries have also been tested offline. Physical engraving quality and compatibility on other machines are still being evaluated.
+This is a hardware preview. The earlier launcher update was written and read back on the development H35. The public first-install build is undergoing hardware testing. In a separate QEMU startup check the dispatcher loaded the launcher, then the emulated ESP32 reset during radio initialization. The Wi-Fi startup and physical engraving tests for this package remain open. Its home-network access logic and file-transfer retries have also been tested offline. Physical engraving quality and compatibility on other machines are still being evaluated.
 
 [Report an issue](https://github.com/AlphaStudioDE/T1-CustomX-FW/issues) with your T1 model, firmware version, display revision if applicable, and what you saw. Please remove Wi-Fi credentials and device identifiers from logs and screenshots.
 
