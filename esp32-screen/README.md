@@ -2,7 +2,21 @@
 
 Use the **2.8-inch ESP32 touchscreen** to pick a file from the engraver’s microSD (TF) card, check its position on the 55 × 55 mm bed and follow the job without a computer. The screen connects over Wi-Fi and detects whether the engraver is running **Hanboost OEM 1.0.6** or **CustomX**.
 
-[Download the screen firmware (.bin)](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-1/CustomX-Screen-ESP32-2432S028-ST7789.bin) · [Checksum](SHA256SUMS.txt) · [Install](#install-the-screen-firmware) · [Use the screen](#use-the-screen)
+[Download the screen firmware (.bin)](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-1/CustomX-Screen-ESP32-2432S028-ST7789.bin) · [Screen gallery](#screen-gallery) · [Checksum](SHA256SUMS.txt) · [Install](#install-the-screen-firmware) · [Use the screen](#use-the-screen)
+
+## Screen gallery
+
+These are offline captures of the panel’s own 320 × 240 interface. The network names, star design and job progress are sample data.
+
+| 1 · Connect to the T1 | 2 · Choose a file |
+| --- | --- |
+| ![Wi-Fi network list with the CustomX hotspot as the first entry](images/networks.png) | ![CustomX home screen at the card root, waiting for a file selection](images/home.png) |
+| On the Wi-Fi page, open the scan results and tap your engraver’s network. The last six characters of the CustomX network name vary by unit. | The Home tab shows the detected firmware and the current folder. Here, `/` is the root of the T1 card. Tap the circular arrows to refresh the file list. |
+
+| 3 · Check the design | 4 · Follow the job |
+| --- | --- |
+| ![Star toolpath on the 55 × 55 mm bed with engraved dimensions, peak power and maximum feed](images/preview.png) | ![Running job at 37 percent with Pause and Stop controls](images/progress.png) |
+| The grid shows where the design sits on the bed. The example star occupies **30.4 × 28.9 mm**. Check its position, dimensions, peak power and feed before tapping the triangular Start button. | With CustomX, **37%** means 37% of the motion blocks have completed. The two bars pause the job; the square opens the stop confirmation. |
 
 ## Check the display board
 
