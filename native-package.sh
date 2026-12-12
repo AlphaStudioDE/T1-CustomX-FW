@@ -13,7 +13,7 @@ PY
 icon=kit/icon.png
 if [[ $(uname) == Darwin ]]; then icon=kit/icon.icns; fi
 python -m PyInstaller --noconfirm --onedir --windowed --name "$name" --icon "$icon" \
-  --collect-all esptool --hidden-import serial.tools.list_ports --hidden-import plistlib \
+  --collect-all esptool --hidden-import serial.tools.list_ports --hidden-import plistlib --hidden-import termios --hidden-import fcntl --hidden-import array --hidden-import re \
   --hidden-import PySide6.QtWidgets --hidden-import PySide6.QtSvg --hidden-import PySide6.QtGui \
   --hidden-import hashlib --hidden-import json --hidden-import datetime --hidden-import threading \
   --add-data kit/wizard.zip:. --add-data kit/h35-kit:h35-kit --add-data kit/photos:photos \
@@ -39,7 +39,7 @@ mkdir -p deb/opt deb/DEBIAN deb/usr/share/{applications,pixmaps}
 cp -a "dist/$name" deb/opt/customx-h35
 cat > deb/DEBIAN/control <<'EOF'
 Package: customx-h35-installer
-Version: 0.3.1
+Version: 0.4.0
 Architecture: amd64
 Maintainer: AlphaStudioDE
 Depends: libc6 (>= 2.35), libxcb-shape0, libxcb-cursor0, libxkbcommon-x11-0, libegl1, libgl1, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0
