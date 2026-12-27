@@ -2,7 +2,9 @@
 
 Use the **2.8-inch ESP32 touchscreen** to pick a file from the engraver’s microSD (TF) card, check its position on the 55 × 55 mm bed and follow the job without a computer. The screen connects over Wi-Fi and detects whether the engraver is running **Hanboost OEM 1.0.6** or **CustomX**.
 
-[Download the screen firmware (.bin)](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-1/CustomX-Screen-ESP32-2432S028-ST7789.bin) · [Screen gallery](#screen-gallery) · [Checksum](SHA256SUMS.txt) · [Install](#install-the-screen-firmware) · [Use the screen](#use-the-screen)
+[Download the screen firmware (.bin)](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-6/CustomX-Screen-ESP32-2432S028-ST7789.bin) · [Screen gallery](#screen-gallery) · [Checksum](SHA256SUMS.txt) · [Install](#install-the-screen-firmware) · [Use the screen](#use-the-screen)
+
+This build accompanies **CustomX Preview 6**. It is a combined image for the ST7789 display only. The T1 installer leaves your display untouched.
 
 ## Screen gallery
 
@@ -89,7 +91,7 @@ Check the LCD controller as well as the board number. Some ESP32-2432S028 boards
 
 5. Wait for successful flash verification. If the panel stays in download mode, press **EN/RESET** once with BOOT released. Check that the navigation icons are legible and that tapping the Wi-Fi and speaker icons opens the corresponding pages.
 
-The [BIN in this folder](CustomX-Screen-ESP32-2432S028-ST7789.bin) is the same **1,358,832-byte** image as the release download. To check a download on Windows, use `Get-FileHash .\CustomX-Screen-ESP32-2432S028-ST7789.bin` and compare the SHA-256 with the checksum above. On Linux use `sha256sum -c SHA256SUMS.txt`; on macOS use `shasum -a 256 -c SHA256SUMS.txt` with both files in the same folder. [Espressif’s esptool command reference](https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/basic-commands.html)
+The [BIN in this folder](CustomX-Screen-ESP32-2432S028-ST7789.bin) is the same **1,360,064-byte** image as the release download. To check a download on Windows, use `Get-FileHash .\CustomX-Screen-ESP32-2432S028-ST7789.bin` and compare the SHA-256 with the checksum above. On Linux use `sha256sum -c SHA256SUMS.txt`; on macOS use `shasum -a 256 -c SHA256SUMS.txt` with both files in the same folder. [Espressif’s esptool command reference](https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/basic-commands.html)
 
 ## Connect to the T1
 

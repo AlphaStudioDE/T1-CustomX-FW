@@ -1,25 +1,26 @@
 # Integrate the CustomX native engine
 
-This guide covers **LS1 version 1** on the T1 Pro H35 with **CustomX Preview 5**. An application can submit absolute motion records directly to the controller, display device-reported progress, and operate a prepared job without a GRBL parser. Firmware discovery matters: the same machine can boot Hanboost OEM, the launcher, or CustomX.
+This guide covers **LS1 version 1** on the T1 Pro H35 with **CustomX Preview 6**. An application can submit absolute motion records directly to the controller, display device-reported progress, and operate a prepared job without a GRBL parser. Firmware discovery matters: the same machine can boot Hanboost OEM, the launcher, or CustomX.
 
 | What your application does | Integration path |
 | --- | --- |
 | Converts artwork or CAM output into native motion records | [USB native job protocol](native-jobs.md). Encode, stage, verify and control a complete job. |
+| Adds BeamMap, live tracking, raster jobs, health counters or job recovery | [Preview 6 LS1 extensions](studio-extensions.md). Check each capability before using it. |
 | Manages engraving files on the T1 card over Wi-Fi | [HTTP file and job API](wifi-and-card.md). Upload, browse, prepare, preview and control a file using the controller's importer. |
 | Acts as a dedicated companion display | [Screen socket and TF cursor](wifi-and-card.md#dedicated-screen-socket). Use the advertised panel features. |
 | Needs a known-good exchange for a new implementation | [Runnable Python example](ls1_example.py) and [captured simulator transcript](simulator-session.txt), including binary batches, checksum, pause, resume and completion. |
 
-[Read H35 inputs and detect feature support](native-jobs.md#read-h35-inputs). Older builds and the Preview 1 simulator can lack this optional report.
+[Read H35 inputs and detect feature support](native-jobs.md#read-h35-inputs). Older builds and the host simulator can lack this optional report.
 
 ## Run the example
 
-Download the [Windows x64 protocol simulator](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-1/CustomX-Protocol-Simulator-Windows-x64.exe). Place it next to the example and run:
+Download the [Windows x64 protocol simulator](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-6/CustomX-Protocol-Simulator-Windows-x64.exe). Place it next to the example and run:
 
 ```powershell
 python ls1_example.py --sim .\CustomX-Protocol-Simulator-Windows-x64.exe
 ```
 
-This uses Python 3 and a fresh temporary job directory. Nine zero-power records exercise two batches and the full job lifecycle. The simulator reads stdin and writes replies to stdout. Run `python check-simulator.py ./CustomX-Protocol-Simulator-Windows-x64.exe` for additional checks covering duplicate and conflicting records, skipped indices, resumed uploads and stale job IDs. Only the simulator understands `SIM ADVANCE`. The shipped simulator covers the native job protocol; it has no physical TF or Wi-Fi endpoint.
+This uses Python 3 and a fresh temporary job directory. Nine zero-power records exercise two batches and the full job lifecycle. The simulator reads stdin and writes replies to stdout. Run `python check-simulator.py ./CustomX-Protocol-Simulator-Windows-x64.exe` for additional checks covering duplicate and conflicting records, skipped indices, resumed uploads and stale job IDs. Only the simulator understands `SIM ADVANCE`. The simulator covers the native job protocol. Use it for transfers and lifecycle checks. H35-specific telemetry requires the controller or its QEMU test environment.
 
 For a **read-only connection check** on a running CustomX controller, use one of:
 

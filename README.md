@@ -1,25 +1,30 @@
 # T1 CustomX FW
 
-[![Release](https://img.shields.io/badge/release-preview--5-b62933)](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-5) ![Hardware](https://img.shields.io/badge/hardware-T1_Pro_H35-d87523) ![Stock firmware](https://img.shields.io/badge/stock_OEM-1.0.6-586574) ![Status](https://img.shields.io/badge/status-hardware_preview-507bac)
+[![Release](https://img.shields.io/badge/release-preview--6-b62933)](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-6) ![Hardware](https://img.shields.io/badge/hardware-T1_Pro_H35-d87523) ![Stock firmware](https://img.shields.io/badge/stock_OEM-1.0.6-586574) ![Status](https://img.shields.io/badge/status-hardware_preview-607bac)
 
 **CustomX is optional firmware for the Hanboost T1 Pro H35.** It runs alongside the factory firmware, so you can choose either one when you turn on the engraver. The current hardware preview targets the 8 MiB H35 with stock OEM 1.0.6.
 
-[Install or repair](#install-or-repair-customx) · [Using the launcher and CustomX](#using-the-launcher-and-customx) · [ESP32 touchscreen firmware and guide](esp32-screen/) · [Develop an app for CustomX](developers/) · [Screenshots](#screenshots) · [Release notes and checksums](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-5)
+[Install or repair](#install-or-repair-customx) · [Using the launcher and CustomX](#using-the-launcher-and-customx) · [ESP32 touchscreen firmware and guide](esp32-screen/) · [Develop an app for CustomX](developers/) · [Screenshots](#screenshots) · [Release notes and checksums](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-6)
 
 ## What CustomX adds
 
 - **Firmware choice at startup.** The independent launcher lets you switch between CustomX and Hanboost. Leave it alone and it starts your last choice after the countdown.
-- **Two extra laser power profiles.** SmoothStep adjusts power at each motor step during acceleration. BeamSmooth gradually reduces power during braking, by up to 15% of the calculated M4 power. Standard M4 remains available.
+- **A choice of power profiles.** Standard M4 is the default. SmoothStep adjusts power at each motor step. BeamSmooth tapers power during braking. BeamSmooth Adaptive also accounts for the turn and the length of the next segment. Both BeamSmooth profiles reduce calculated M4 power by at most 15%.
 - **A toolpath preview before engraving.** See where the design sits on the 55 × 55 mm bed. Keep the file coordinates or place the design using its center or a corner.
 - **Resumable transfers to the T1 card.** Send G-code from your browser in small chunks. After an interrupted transfer, the client can continue from the last saved offset. You choose when to start the job.
 - **Folder browsing on the optional touchscreen.** With OEM 1.0.6 the panel offers files from the card’s root. With CustomX you can open subfolders, select a job there, or copy a file from the screen’s own card to the T1.
 - **Wi-Fi profiles with priorities.** Keep the device hotspot available while connected to home Wi-Fi. Reorder saved networks, connect to one manually, or update its password in the web panel.
 
-### New in Preview 5
+### New in Preview 6
 
-- [Laser Studio 0.107.0](https://github.com/AlphaStudioDE/LaserStudio/releases/tag/v0.107.0) can show the X/Y switches, TF card state, retained origin and recent acceleration readings in a single check.
-- CustomX now handles compact G-code more reliably and checks the full curve of an arc against the work area. The new arc subdivision uses the H35 reference tolerance while retaining CustomX travel limits.
-- Applications using the optional GRBL mode can distinguish deceleration from a completed pause and read 13 H35 settings.
+Use [Laser Studio 0.108.0](https://github.com/AlphaStudioDE/LaserStudio/releases/tag/v0.108.0) or its FreedomSlicer module with **CustomX over USB** for the new native job controls.
+
+- **BeamMap and BeamSmooth Adaptive.** Compare four power profiles on the same drawing before you start. The map estimates PWM exposure. Material colour and optical output can differ.
+- **Live Engraving and Machine Health.** Follow the commanded path and see feed, power and job progress. Check homing results, operating times and alarm counts since startup.
+- **Raster Engine V1.** Send up to 18 points from a raster row in one request. The controller can carry speed through power changes along a straight line.
+- **Job Recovery.** Review the last checkpoint and choose where to resume an interrupted native job. Check alignment before confirming homing and starting the recovery job. Recovery never starts automatically.
+
+SmartScan, SmartHeat and Precision Engine prepare the toolpath in Laser Studio. The [LS1 integration guide](developers/studio-extensions.md) explains how desktop apps can detect the new controller features.
 
 ## Support CustomX
 
@@ -43,22 +48,24 @@ The browser screenshots use the built-in offline preview with sample data. Click
 ## Install or repair CustomX
 
 > [!IMPORTANT]
-> Preview 5 supports the **Hanboost T1 Pro H35 with 8 MiB flash and the supported OEM 1.0.6 image**. Installation and repair have been tested offline. End-to-end testing of this release on physical hardware is pending.
+> Preview 6 supports the **Hanboost T1 Pro H35 with 8 MiB flash and the supported OEM 1.0.6 image**. Tests for this release used virtual flash and QEMU. End-to-end testing on a physical T1 is pending.
 
 Use the USB wizard for a first installation or to repair an existing CustomX installation. It rewrites **CustomX, the launcher, the partition table and the bootloader**, even when a component already matches. It keeps the original Hanboost firmware and user data on your T1. For a single firmware update, use the launcher's web panel.
 
-**Already using the launcher?** Download [the Preview 5 application BIN](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-T1-Pro-H35-preview-5.bin) and check it against [SHA256SUMS.txt](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/SHA256SUMS.txt). Open **Update firmware**, set **Destination** to **CustomX**, select the BIN and click **Review image**. Check the destination before confirming. This BIN belongs only in the CustomX slot. For a first installation choose a USB installer below.
+**Already using the launcher?** Download [the Preview 6 application BIN](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-6/CustomX-T1-Pro-H35-preview-6.bin) and check it against [SHA256SUMS.txt](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-6/SHA256SUMS.txt). Open **Update firmware**, set **Destination** to **CustomX**, select the BIN and click **Review image**. Check the destination before confirming. This BIN belongs only in the CustomX slot. For a first installation choose a USB installer below.
+
+**Optional touchscreen.** The [ESP32-2432S028 ST7789 image and instructions](esp32-screen/) are for the separate display board. The USB wizard includes all four T1 components. The [component archive](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-6/CustomX-H35-Preview-6-components.zip) is provided for inspection. Keep it and the screen image out of the launcher’s firmware picker.
 
 ### 1. Download the wizard for your computer
 
 | Computer | Download | Open it |
 | --- | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-H35-First-Install.exe) | Open the EXE. |
-| Linux x86_64 | [AppImage](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-H35-First-Install-linux-x86_64.AppImage) or [DEB](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-H35-First-Install-linux-amd64.deb) | Make the AppImage executable and open it, or install the DEB and launch **CustomX H35 Installer** from the applications menu. |
-| Mac with Apple silicon | [ARM64 disk image](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-H35-First-Install-macOS-arm64.dmg) | Open the DMG, drag the app into Applications and open it there. |
-| Mac with Intel | [Intel disk image](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-H35-First-Install-macOS-x86_64.dmg) | Follow the same DMG steps. **About This Mac** shows which chip you have. |
+| Windows x64 | [Windows installer](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-6/CustomX-H35-First-Install.exe) | Open the EXE. |
+| Linux x86_64 | [AppImage](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-6/CustomX-H35-First-Install-linux-x86_64.AppImage) or [DEB](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-6/CustomX-H35-First-Install-linux-amd64.deb) | Make the AppImage executable and open it, or install the DEB and launch **CustomX H35 Installer** from the applications menu. |
+| Mac with Apple silicon | [ARM64 disk image](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-6/CustomX-H35-First-Install-macOS-arm64.dmg) | Open the DMG, drag the app into Applications and open it there. |
+| Mac with Intel | [Intel disk image](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-6/CustomX-H35-First-Install-macOS-x86_64.dmg) | Follow the same DMG steps. **About This Mac** shows which chip you have. |
 
-Linux builds target glibc 2.35 or later and were tested on Ubuntu 22.04. Your account needs access to the USB serial port. The macOS previews are ad-hoc signed and have not been notarized by Apple.
+Linux builds target glibc 2.35 or later. The Ubuntu 22.04 packaging job runs the installer self-check on both formats. Your account needs access to the USB serial port. The macOS previews are ad-hoc signed and have not been notarized by Apple.
 
 The examples below use the Windows wizard in English and a simulated T1. Your USB port and backup path will differ. Click any screenshot to enlarge it.
 
@@ -69,7 +76,7 @@ The examples below use the Windows wizard in English and a simulated T1. Your US
 
 [![Automatic USB reset confirmed on the welcome screen](docs/images/step-prepare.png)](docs/images/step-prepare.png)
 
-Automatic BOOT has been tested on Windows and Linux. It is still unconfirmed on macOS.
+Earlier automatic BOOT tests succeeded on Windows and Linux with a T1 Pro H35. Physical testing on macOS is still pending.
 
 <details>
 <summary>Automatic BOOT failed? Show the manual fallback</summary>

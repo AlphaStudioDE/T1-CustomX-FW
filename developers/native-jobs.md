@@ -14,9 +14,11 @@ Use the running firmware's USB serial port at **115200, 8N1**, no flow control. 
 | `LS1 SAFETY` | `SAFETY unknown` or `SAFETY <required> <fresh> <clear> <tripped> <latched> <ready>`. First four fields are decimal masks (bit 0 cover, 1 tilt, 2 flame, 3 emergency stop). Unknown conveys no assurance about physical inputs. |
 | `LS1 HOMEORIGIN` (H35) | `HOMEORIGIN 0 0 <epoch>` or `LS1 ERR origin-unknown`. Use the operator's positioning interface to establish the origin before starting. The panel's native Home action is documented in the Wi-Fi reference. |
 
+See [Preview 6 extensions](studio-extensions.md) for BEAMMAP, TRACE, HEALTH, RASTER and confirmed recovery. Discover them individually after HELLO.
+
 ## Read H35 inputs
 
-On CustomX Preview 5, query `LS1 INPUTS` once the controller is idle and free. It leaves the card and the selected file alone. A session that reports the command as unsupported can continue with the older diagnostics. A busy response does not imply missing hardware.
+On CustomX Preview 5 and later, query `LS1 INPUTS` once the controller is idle and free. It leaves the card and the selected file alone. A session that reports the command as unsupported can continue with the older diagnostics. A busy response does not imply missing hardware.
 
 ```text
 > LS1 INPUTS
@@ -43,7 +45,7 @@ Emit one record per straight segment, in travel order. Each record describes its
 | 0 | int32 | X endpoint in µm, within the work area |
 | 4 | int32 | Y endpoint in µm, within the work area |
 | 8 | uint32 | Feed in mm/min, positive and within limits |
-| 12 | uint16 | Bits 0–9: power 0–1000, bounded by max_s. Bit 15: dynamic M4 when set, constant M3 when clear. Bits 10–14: zero. |
+| 12 | uint16 | Bits 0–9: power 0–1000, bounded by max_s. Bit 15: dynamic M4 when set, constant M3 when clear. Set bits 10–14 to zero for ordinary records. Only [Raster Engine V1](studio-extensions.md#raster-engine-v1) uses bit 14 in the canonical CRC record. |
 
 Use exactly **14 bytes**, without struct alignment or padding. Whole-job CRC is reflected IEEE CRC-32 over all canonical records concatenated in order (`zlib.crc32`, eight hex digits on the wire). Exclude headers, ASCII hex, indices and line terminators. For (1000, 1000, 600, 0) the bytes are `e8030000e8030000580200000000`. The [nine-record vector](simulator-session.txt) has CRC `F67086DC`. SmoothStep and BeamSmooth are controller-side profile choices; the record format has only the documented M4 bit.
 
