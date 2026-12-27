@@ -1,10 +1,10 @@
 # T1 CustomX FW
 
-[![Release](https://img.shields.io/badge/release-preview--4-b62933)](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-4) ![Hardware](https://img.shields.io/badge/hardware-T1_Pro_H35-d87523) ![Stock firmware](https://img.shields.io/badge/stock_OEM-1.0.6-586574) ![Status](https://img.shields.io/badge/status-hardware_preview-407bac)
+[![Release](https://img.shields.io/badge/release-preview--5-b62933)](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-5) ![Hardware](https://img.shields.io/badge/hardware-T1_Pro_H35-d87523) ![Stock firmware](https://img.shields.io/badge/stock_OEM-1.0.6-586574) ![Status](https://img.shields.io/badge/status-hardware_preview-507bac)
 
 **CustomX is optional firmware for the Hanboost T1 Pro H35.** It runs alongside the factory firmware, so you can choose either one when you turn on the engraver. The current hardware preview targets the 8 MiB H35 with stock OEM 1.0.6.
 
-[Install or repair](#install-or-repair-customx) · [Using the launcher and CustomX](#using-the-launcher-and-customx) · [ESP32 touchscreen firmware and guide](esp32-screen/) · [Develop an app for CustomX](developers/) · [Screenshots](#screenshots) · [Release notes and checksums](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-4)
+[Install or repair](#install-or-repair-customx) · [Using the launcher and CustomX](#using-the-launcher-and-customx) · [ESP32 touchscreen firmware and guide](esp32-screen/) · [Develop an app for CustomX](developers/) · [Screenshots](#screenshots) · [Release notes and checksums](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/tag/preview-5)
 
 ## What CustomX adds
 
@@ -14,6 +14,12 @@
 - **Resumable transfers to the T1 card.** Send G-code from your browser in small chunks. After an interrupted transfer, the client can continue from the last saved offset. You choose when to start the job.
 - **Folder browsing on the optional touchscreen.** With OEM 1.0.6 the panel offers files from the card’s root. With CustomX you can open subfolders, select a job there, or copy a file from the screen’s own card to the T1.
 - **Wi-Fi profiles with priorities.** Keep the device hotspot available while connected to home Wi-Fi. Reorder saved networks, connect to one manually, or update its password in the web panel.
+
+### New in Preview 5
+
+- [Laser Studio 0.107.0](https://github.com/AlphaStudioDE/LaserStudio/releases/tag/v0.107.0) can show the X/Y switches, TF card state, retained origin and recent acceleration readings in a single check.
+- CustomX now handles compact G-code more reliably and checks the full curve of an arc against the work area. The new arc subdivision uses the H35 reference tolerance while retaining CustomX travel limits.
+- Applications using the optional GRBL mode can distinguish deceleration from a completed pause and read 13 H35 settings.
 
 ## Support CustomX
 
@@ -37,18 +43,20 @@ The browser screenshots use the built-in offline preview with sample data. Click
 ## Install or repair CustomX
 
 > [!IMPORTANT]
-> Preview 4 supports the **Hanboost T1 Pro H35 with 8 MiB flash and the supported OEM 1.0.6 image**. Installation and repair have been tested offline. End-to-end testing of this release on physical hardware is pending.
+> Preview 5 supports the **Hanboost T1 Pro H35 with 8 MiB flash and the supported OEM 1.0.6 image**. Installation and repair have been tested offline. End-to-end testing of this release on physical hardware is pending.
 
 Use the USB wizard for a first installation or to repair an existing CustomX installation. It rewrites **CustomX, the launcher, the partition table and the bootloader**, even when a component already matches. It keeps the original Hanboost firmware and user data on your T1. For a single firmware update, use the launcher's web panel.
+
+**Already using the launcher?** Download [the Preview 5 application BIN](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-T1-Pro-H35-preview-5.bin) and check it against [SHA256SUMS.txt](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/SHA256SUMS.txt). Open **Update firmware**, set **Destination** to **CustomX**, select the BIN and click **Review image**. Check the destination before confirming. This BIN belongs only in the CustomX slot. For a first installation choose a USB installer below.
 
 ### 1. Download the wizard for your computer
 
 | Computer | Download | Open it |
 | --- | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-4/CustomX-H35-First-Install.exe) | Open the EXE. |
-| Linux x86_64 | [AppImage](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-4/CustomX-H35-First-Install-linux-x86_64.AppImage) or [DEB](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-4/CustomX-H35-First-Install-linux-amd64.deb) | Make the AppImage executable and open it, or install the DEB and launch **CustomX H35 Installer** from the applications menu. |
-| Mac with Apple silicon | [ARM64 disk image](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-4/CustomX-H35-First-Install-macOS-arm64.dmg) | Open the DMG, drag the app into Applications and open it there. |
-| Mac with Intel | [Intel disk image](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-4/CustomX-H35-First-Install-macOS-x86_64.dmg) | Follow the same DMG steps. **About This Mac** shows which chip you have. |
+| Windows x64 | [Windows installer](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-H35-First-Install.exe) | Open the EXE. |
+| Linux x86_64 | [AppImage](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-H35-First-Install-linux-x86_64.AppImage) or [DEB](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-H35-First-Install-linux-amd64.deb) | Make the AppImage executable and open it, or install the DEB and launch **CustomX H35 Installer** from the applications menu. |
+| Mac with Apple silicon | [ARM64 disk image](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-H35-First-Install-macOS-arm64.dmg) | Open the DMG, drag the app into Applications and open it there. |
+| Mac with Intel | [Intel disk image](https://github.com/AlphaStudioDE/T1-CustomX-FW/releases/download/preview-5/CustomX-H35-First-Install-macOS-x86_64.dmg) | Follow the same DMG steps. **About This Mac** shows which chip you have. |
 
 Linux builds target glibc 2.35 or later and were tested on Ubuntu 22.04. Your account needs access to the USB serial port. The macOS previews are ad-hoc signed and have not been notarized by Apple.
 

@@ -14,6 +14,26 @@ Use the running firmware's USB serial port at **115200, 8N1**, no flow control. 
 | `LS1 SAFETY` | `SAFETY unknown` or `SAFETY <required> <fresh> <clear> <tripped> <latched> <ready>`. First four fields are decimal masks (bit 0 cover, 1 tilt, 2 flame, 3 emergency stop). Unknown conveys no assurance about physical inputs. |
 | `LS1 HOMEORIGIN` (H35) | `HOMEORIGIN 0 0 <epoch>` or `LS1 ERR origin-unknown`. Use the operator's positioning interface to establish the origin before starting. The panel's native Home action is documented in the Wi-Fi reference. |
 
+## Read H35 inputs
+
+On CustomX Preview 5, query `LS1 INPUTS` once the controller is idle and free. It leaves the card and the selected file alone. A session that reports the command as unsupported can continue with the older diagnostics. A busy response does not imply missing hardware.
+
+```text
+> LS1 INPUTS
+< LS1 OK INPUTS 0 0 absent 0 -
+```
+
+Read the fields after `INPUTS` in this order.
+
+| Field | Values |
+| --- | --- |
+| X and Y switches | Each is 1 when pressed, 0 when released. These are logical states. The older `LIMITINPUTS` command returns electrical levels. |
+| TF card | `absent`, `detected` or `mounted`. Only the last one indicates an existing mount for the current insertion. Check the selected file separately. |
+| Retained reference | 1 when a homed reference remains valid and both switches are released. Keep the normal origin checks before starting. |
+| Acceleration | Three signed 16-bit raw values in X/Y/Z order or a single `-` for no usable sample from the last 100 ms. These values do not guarantee safe operation. |
+
+The combined report is diagnostic only. It never authorizes an automatic start. In the separate GRBL mode, `?` distinguishes deceleration (`Hold:1`) from paused (`Hold:0`) and reports active switches in `Pn`. While idle, `$$` reads 13 settings and `[ESP200]` checks card status. Use LS1 for native jobs.
+
 ## Encode a toolpath
 
 Emit one record per straight segment, in travel order. Each record describes its **absolute endpoint**, segment feed and segment power. Convert millimetres to integer micrometres before encoding; (0,0) is the homed work origin, +X right, +Y up. Flip Y once when converting a top-left screen coordinate system. The H35 work area is 55 × 55 mm. Include travel segments at zero power. Subdivide curves into straight segments within your application's tolerance and the negotiated record limit.

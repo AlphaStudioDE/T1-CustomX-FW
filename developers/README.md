@@ -1,6 +1,6 @@
 # Integrate the CustomX native engine
 
-Target: **LS1 version 1**, T1 Pro H35, CustomX hardware preview distributed with **preview-3**. An application can submit absolute motion records directly to the controller, display device-reported progress, and operate a prepared job without a GRBL parser. Firmware discovery matters: the same machine can boot Hanboost OEM, the launcher, or CustomX.
+This guide covers **LS1 version 1** on the T1 Pro H35 with **CustomX Preview 5**. An application can submit absolute motion records directly to the controller, display device-reported progress, and operate a prepared job without a GRBL parser. Firmware discovery matters: the same machine can boot Hanboost OEM, the launcher, or CustomX.
 
 | What your application does | Integration path |
 | --- | --- |
@@ -8,6 +8,8 @@ Target: **LS1 version 1**, T1 Pro H35, CustomX hardware preview distributed with
 | Manages engraving files on the T1 card over Wi-Fi | [HTTP file and job API](wifi-and-card.md). Upload, browse, prepare, preview and control a file using the controller's importer. |
 | Acts as a dedicated companion display | [Screen socket and TF cursor](wifi-and-card.md#dedicated-screen-socket). Use the advertised panel features. |
 | Needs a known-good exchange for a new implementation | [Runnable Python example](ls1_example.py) and [captured simulator transcript](simulator-session.txt), including binary batches, checksum, pause, resume and completion. |
+
+[Read H35 inputs and detect feature support](native-jobs.md#read-h35-inputs). Older builds and the Preview 1 simulator can lack this optional report.
 
 ## Run the example
 
