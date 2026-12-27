@@ -45,7 +45,7 @@ mkdir -p deb/opt deb/DEBIAN deb/usr/share/{applications,pixmaps}
 cp -a "dist/$name" deb/opt/customx-h35
 cat > deb/DEBIAN/control <<'EOF'
 Package: customx-h35-installer
-Version: 0.5.0
+Version: 0.6.0
 Architecture: amd64
 Maintainer: AlphaStudioDE
 Depends: libc6 (>= 2.35), libxcb-shape0, libxcb-cursor0, libxkbcommon-x11-0, libegl1, libgl1, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0
