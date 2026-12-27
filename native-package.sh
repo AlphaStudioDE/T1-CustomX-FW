@@ -3,6 +3,11 @@ set -euo pipefail
 name=CustomX-H35-First-Install
 mkdir -p release
 chmod -R a+rX kit
+verify_payload() {
+  for f in CustomX.bin Launcher.bin partitions.bin bootloader.bin manifest.json; do
+    cmp "kit/h35-kit/$f" "$1/$f"
+  done
+}
 cat > entry.py <<'PY'
 import sys
 from pathlib import Path
@@ -31,6 +36,7 @@ if [[ $(uname) == Darwin ]]; then
   hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$image"
   binary="$mount/$name.app/Contents/MacOS/$name"
   lipo "$binary" -verify_arch "$(uname -m)"
+  verify_payload "$mount/$name.app/Contents/Resources/h35-kit"
   QT_QPA_PLATFORM=offscreen "$binary" --check
   hdiutil detach "$mount"
   exit
@@ -39,7 +45,7 @@ mkdir -p deb/opt deb/DEBIAN deb/usr/share/{applications,pixmaps}
 cp -a "dist/$name" deb/opt/customx-h35
 cat > deb/DEBIAN/control <<'EOF'
 Package: customx-h35-installer
-Version: 0.4.0
+Version: 0.5.0
 Architecture: amd64
 Maintainer: AlphaStudioDE
 Depends: libc6 (>= 2.35), libxcb-shape0, libxcb-cursor0, libxkbcommon-x11-0, libegl1, libgl1, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0
@@ -57,6 +63,7 @@ EOF
 cp kit/icon.png deb/usr/share/pixmaps/customx-h35.png
 dpkg-deb -Zgzip --root-owner-group --build deb "release/$name-linux-amd64.deb"
 dpkg-deb -x "release/$name-linux-amd64.deb" checked
+verify_payload "checked/opt/customx-h35/_internal/h35-kit"
 xvfb-run -a "checked/opt/customx-h35/$name" --check
 mkdir -p AppDir/usr/lib
 cp -a "dist/$name" AppDir/usr/lib/customx-h35
@@ -75,4 +82,6 @@ chmod +x tool
 ./tool --appimage-extract >/dev/null
 image="release/$name-linux-x86_64.AppImage"
 ARCH=x86_64 ./squashfs-root/AppRun --runtime-file "$PWD/runtime" AppDir "$image"
+(mkdir inspected && cd inspected && "../$image" --appimage-extract >/dev/null)
+verify_payload "inspected/squashfs-root/usr/lib/customx-h35/_internal/h35-kit"
 xvfb-run -a "$image" --appimage-extract-and-run --check
